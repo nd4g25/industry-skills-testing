@@ -25,4 +25,4 @@ jobs:
 
       - name: Test with Pytest
         run: |
-        python -m pytest -v tests/test_factorial.py
+          python -m pytest -v tests/test_factorial.py
