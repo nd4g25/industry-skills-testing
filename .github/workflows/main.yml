@@ -1,0 +1,28 @@
+name: run-unit-tests
+
+on: push ### runs when things are pushed onto the repo
+
+jobs:
+
+  build-and-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5 ### version 5 of the git hub action
+        with:
+          python-version: "3.11"
+      
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install upgrade pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Test with Pytest
+        run: |
+        python -m pytest -v tests/test_factorial.py
